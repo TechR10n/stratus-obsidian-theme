@@ -7,7 +7,24 @@ All notable changes to Stratus are documented in this file. The project follows 
 ### Planned
 
 - Broader device and third-party plugin compatibility based on community reports
-- Focused compatibility improvements for popular community plugins
+
+## [1.2.0] - 2026-07-20
+
+### Added
+
+- Reading width presets in Style Settings: Comfortable, Wide, Full
+- Quieter properties by default, with optional emphasize / hide toggles
+- Stronger Search, Backlinks, Outgoing Links, and Outline pane contrast
+- Image cssclasses `img-small` and `img-center`
+- Callout cssclasses `callout-muted` and `callout-borderless`
+- Style Settings toggles to hide properties (Reading view) or the inline title
+- Progressive Dataview table/list and Tasks marker polish (optional plugins only)
+- Denser Canvas node chrome and Bases table/toolbar spacing
+
+### Notes
+
+- Community-plugin styles are progressive and never required for theme review or daily use
+- Focus-mode hide toggles remain opt-in (default off)
 
 ## [1.1.0] - 2026-07-20
 

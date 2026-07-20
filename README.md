@@ -10,9 +10,11 @@ The theme stays focused: two polished color schemes, no required plugins, no rem
 
 - Cohesive Reading view, Live Preview, and Source mode
 - Purpose-built dark and light appearances with accessible semantic colors
-- Wider default readable column (`1000px`) plus `wide` / `max` note cssclasses
-- Optional Style Settings for line width, text size, density, orange/blue accent, active line, and focus chrome
-- Note helpers: `cards`, `table-100`, `img-grid`, and colored task status markers
+- Wider default readable column (`1000px`) plus Comfortable / Wide / Full presets
+- Optional Style Settings for width, text size, density, accent, properties, and focus chrome
+- Note helpers: `wide`, `max`, `cards`, `table-100`, `img-grid`, `img-small`, `img-center`, `callout-muted`, `callout-borderless`
+- Quieter properties by default; clearer Search / Backlinks / Outline panes
+- Progressive Dataview and Tasks polish when those plugins are installed
 - Purposeful typography for headings, prose, lists, links, tables, quotes, callouts, properties, tags, tasks, embeds, and code
 - Harmonized tabs, sidebars, navigation, search, menus, dialogs, settings, inputs, tooltips, and status bar
 - Progressive styling for core views including Graph, Canvas, and Bases
@@ -61,13 +63,14 @@ Included:
 - Dark and light color schemes
 - Desktop and mobile-responsive styling
 - Sensible system-font and locally installed Inter fallbacks
-- Optional Style Settings controls and note cssclasses (`wide`, `max`, `cards`, `table-100`, `img-grid`)
+- Optional Style Settings controls and note cssclasses
+- Progressive styling for Dataview and Tasks when present
 - Graceful behavior when optional core features are unavailable
 
 Not included:
 
 - Custom navigation models or rearranged controls
-- Required community plugins (Style Settings is optional)
+- Required community plugins (Style Settings / Dataview / Tasks are optional)
 - Bundled or remotely loaded fonts
 - Promises of pixel-perfect support for every third-party plugin
 
@@ -82,8 +85,12 @@ Add any of these under a note's `cssclasses` property:
 | `cards` | Card treatment for embeds and callouts |
 | `table-100` | Stretch Markdown tables to full width |
 | `img-grid` | Two-column image gallery |
+| `img-small` | Cap embedded images at a modest width |
+| `img-center` | Center embedded images |
+| `callout-muted` | Soften callout color intensity |
+| `callout-borderless` | Remove callout chrome |
 
-Readable line length must remain enabled in **Settings → Editor** for `wide` / `max` / the global width slider to apply.
+Readable line length must remain enabled in **Settings → Editor** for width presets and `wide` / `max` to apply.
 
 ## Fonts and privacy
 

@@ -5,7 +5,7 @@
  * @theme Stratus
  * @author Ryan Hammang
  * Copyright (C) 2026 Ryan Hammang
- * @version 1.1.0
+ * @version 1.2.0
  * @license GPL-3.0-only
  */
 
@@ -21,9 +21,26 @@ settings:
     level: 2
     collapsed: false
   -
+    id: stratus-width-preset
+    title: Reading width
+    description: Requires Settings → Editor → Readable line length. Note cssclasses `wide` / `max` still override per file.
+    type: class-select
+    allowEmpty: false
+    default: stratus-width-comfortable
+    options:
+      -
+        label: Comfortable
+        value: stratus-width-comfortable
+      -
+        label: Wide
+        value: stratus-width-wide
+      -
+        label: Full
+        value: stratus-width-full
+  -
     id: file-line-width
-    title: Readable line width
-    description: Max content width when Editor → Readable line length is enabled. Use cssclasses `wide` or `max` on individual notes to override.
+    title: Custom line width
+    description: Optional fine control. Leave untouched to use the Reading width preset above.
     type: variable-number-slider
     default: 1000
     min: 600
@@ -82,6 +99,12 @@ settings:
     type: class-toggle
     default: false
   -
+    id: stratus-properties-loud
+    title: Emphasize properties block
+    description: Off keeps properties quieter (Stratus default). On restores a stronger bordered block.
+    type: class-toggle
+    default: false
+  -
     id: stratus-chrome
     title: Focus mode
     type: heading
@@ -100,6 +123,16 @@ settings:
   -
     id: stratus-hide-tabs
     title: Hide tab bar
+    type: class-toggle
+    default: false
+  -
+    id: stratus-hide-properties
+    title: Hide properties in Reading view
+    type: class-toggle
+    default: false
+  -
+    id: stratus-hide-inline-title
+    title: Hide inline title
     type: class-toggle
     default: false
 
@@ -899,8 +932,17 @@ input[type="checkbox"],
   margin-bottom: 0;
 }
 
-/* Properties */
+/* Properties — quiet by default (docs-like); emphasize via Style Settings */
 .metadata-container {
+  margin-block-end: 1.35rem;
+  padding: 0.35rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid var(--metadata-divider-color);
+  border-radius: 0;
+  background: transparent;
+}
+
+body.stratus-properties-loud .metadata-container {
   margin-block-end: 2rem;
   padding: 0.6rem;
   border: 1px solid var(--metadata-divider-color);
@@ -1095,7 +1137,7 @@ input[type="checkbox"],
 }
 
 .search-result-file-title {
-  color: var(--text-muted);
+  color: var(--text-normal);
   font-size: var(--font-ui-small);
   font-weight: 600;
 }
@@ -1103,18 +1145,18 @@ input[type="checkbox"],
 .search-result-file-match {
   margin-block: 5px;
   padding: 8px 10px;
-  border: 1px solid transparent;
+  border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
   background-color: color-mix(
     in srgb,
-    var(--background-primary) 65%,
+    var(--background-secondary) 78%,
     transparent
   );
   color: var(--text-muted);
 }
 
 .search-result-file-match:hover {
-  border-color: var(--background-modifier-border);
+  border-color: var(--background-modifier-border-hover);
   background-color: var(--background-modifier-hover);
   color: var(--text-normal);
 }
@@ -1123,6 +1165,39 @@ input[type="checkbox"],
   border-radius: 2px;
   background-color: var(--highlight-bg);
   color: var(--highlight-text-color);
+  font-weight: 600;
+}
+
+/* Backlinks, outgoing links, outline — clearer secondary panes */
+.workspace-leaf-content[data-type="backlink"] .tree-item-self,
+.workspace-leaf-content[data-type="outgoing-link"] .tree-item-self,
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+}
+
+.workspace-leaf-content[data-type="backlink"] .tree-item-self:hover,
+.workspace-leaf-content[data-type="outgoing-link"] .tree-item-self:hover,
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.workspace-leaf-content[data-type="backlink"] .tree-item-self.is-active,
+.workspace-leaf-content[data-type="outgoing-link"] .tree-item-self.is-active,
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+  box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+
+.workspace-leaf-content[data-type="backlink"] .search-result-file-title,
+.workspace-leaf-content[data-type="outgoing-link"] .search-result-file-title {
+  color: var(--text-normal);
+}
+
+.workspace-leaf-content[data-type="outline"] .tree-item-inner {
+  font-size: var(--font-ui-small);
 }
 
 /* --------------------------------------------------------------------------
@@ -1376,9 +1451,9 @@ button.mod-cta:hover {
 
 .canvas-node-container {
   border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   background-color: var(--background-primary);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .canvas-node.is-selected .canvas-node-container {
@@ -1389,9 +1464,9 @@ button.mod-cta:hover {
 .canvas-control-group,
 .canvas-card-menu {
   border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   background-color: var(--background-secondary);
-  box-shadow: 0 10px 28px var(--background-modifier-box-shadow);
+  box-shadow: 0 4px 16px var(--background-modifier-box-shadow);
 }
 
 .canvas-control-item {
@@ -1409,6 +1484,9 @@ button.mod-cta:hover {
 }
 
 .bases-toolbar {
+  gap: 6px;
+  min-height: 40px;
+  padding-block: 6px;
   border-bottom: 1px solid var(--background-modifier-border);
   background-color: var(--background-primary-alt);
 }
@@ -1425,7 +1503,9 @@ button.mod-cta:hover {
 }
 
 :where(.bases-td, .bases-table-cell) {
+  padding-block: 0.4rem;
   border-color: var(--background-modifier-border);
+  font-size: var(--font-ui-small);
 }
 
 :where(.bases-tr, .bases-table-row):hover {
@@ -1434,7 +1514,7 @@ button.mod-cta:hover {
 
 :where(.bases-card, .bases-cards-item) {
   border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   background-color: var(--background-secondary);
 }
 
@@ -1501,7 +1581,19 @@ button.mod-cta:hover {
    https://developers.cloudflare.com/
    -------------------------------------------------------------------------- */
 
-/* Per-note width overrides (Settings → Editor → Readable line length on) */
+/* Reading width presets (Style Settings) + per-note overrides */
+body.stratus-width-comfortable {
+  --file-line-width: 1000px;
+}
+
+body.stratus-width-wide {
+  --file-line-width: 1200px;
+}
+
+body.stratus-width-full {
+  --file-line-width: 100%;
+}
+
 .wide {
   --file-line-width: 1200px;
 }
@@ -1551,6 +1643,49 @@ button.mod-cta:hover {
   height: auto;
   object-fit: cover;
   border-radius: var(--radius-m);
+}
+
+/* Image helpers */
+.img-small .image-embed img,
+.img-small .internal-embed.media-embed img,
+.img-small img {
+  max-width: min(280px, 100%);
+  height: auto;
+}
+
+.img-center .image-embed,
+.img-center .internal-embed.media-embed,
+.img-center p > img {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.img-center .image-embed img,
+.img-center .internal-embed.media-embed img,
+.img-center p > img {
+  margin-inline: auto;
+}
+
+/* Callout variants via cssclasses */
+.callout-muted .callout {
+  border-color: var(--background-modifier-border);
+  background-color: color-mix(
+    in srgb,
+    var(--background-secondary) 70%,
+    transparent
+  );
+}
+
+.callout-muted .callout-title {
+  color: var(--text-muted);
+}
+
+.callout-borderless .callout {
+  border-color: transparent;
+  border-inline-start-width: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 /* Active line highlight (disable with Style Settings → stratus-no-active-line) */
@@ -1704,7 +1839,7 @@ body.stratus-accent-blue.stratus-no-active-line
   background-color: transparent;
 }
 
-/* Focus chrome */
+/* Focus chrome — all default off for community-theme review safety */
 body.stratus-hide-ribbon .workspace-ribbon {
   display: none;
 }
@@ -1715,6 +1850,81 @@ body.stratus-hide-status-bar .status-bar {
 
 body.stratus-hide-tabs .workspace-split.mod-root .workspace-tab-header-container {
   display: none;
+}
+
+body.stratus-hide-properties .markdown-reading-view .metadata-container {
+  display: none;
+}
+
+body.stratus-hide-inline-title .inline-title {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Optional community plugins — progressive only; never required
+   Dataview and Tasks selectors no-op when those plugins are absent.
+   -------------------------------------------------------------------------- */
+
+.table-view-table,
+.dataview.table-view-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  font-size: 0.94em;
+}
+
+.table-view-table th,
+.dataview.table-view-table th {
+  padding: 0.55rem 0.75rem;
+  background-color: var(--table-header-background);
+  color: var(--text-muted);
+  font-size: 0.82em;
+  font-weight: 600;
+  text-align: start;
+}
+
+.table-view-table td,
+.dataview.table-view-table td {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--table-border-color);
+  color: var(--text-normal);
+}
+
+.table-view-table tr:hover td,
+.dataview.table-view-table tr:hover td {
+  background-color: var(--table-row-background-hover);
+}
+
+ul.dataview,
+ol.dataview,
+.dataview.list-view-ul {
+  padding-inline-start: 1.25rem;
+}
+
+.dataview.list-view-ul > li,
+ul.dataview > li {
+  margin-block: 0.2em;
+  color: var(--text-normal);
+}
+
+/* Tasks plugin — keep markers readable without restyling the whole plugin */
+.plugin-tasks-list-item,
+.task-list-item.plugin-tasks-list-item {
+  border-radius: var(--radius-s);
+}
+
+.tasks-backlink,
+.task-extras {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.task-cancelled,
+.plugin-tasks-cancelled {
+  color: var(--text-faint);
 }
 
 /* Docs-like CTA buttons */

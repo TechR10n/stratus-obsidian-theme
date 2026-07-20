@@ -29,7 +29,7 @@ nested:
 
 Use this file at narrow and wide widths, with readable line length on and off. Check hover, selection, keyboard focus, editing punctuation, folded content, and horizontal overflow.
 
-This fixture uses the `wide` cssclass. Also try `max`, `cards`, `table-100`, and `img-grid` on copies of the note.
+This fixture uses the `wide` cssclass. Also try `max`, `cards`, `table-100`, `img-grid`, `img-small`, `img-center`, `callout-muted`, and `callout-borderless` on copies of the note.
 
 ## Typography
 
