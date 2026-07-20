@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
+  <title id="title">Stratus local image fixture</title>
+  <desc id="description">A dark test card with blue accents, grayscale swatches, fine lines, circles, and sample text.</desc>
+  <rect width="800" height="450" fill="#030303"/>
+  <rect x="32" y="32" width="736" height="386" rx="18" fill="#0f0f0f" stroke="#2b2b2b" stroke-width="2"/>
+  <text x="64" y="92" fill="#f5f5f5" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="600">Local image fixture</text>
+  <text x="64" y="126" fill="#a3a3a3" font-family="Inter, system-ui, sans-serif" font-size="17">Aspect ratio · boundaries · captions · embeds</text>
+  <line x1="64" y1="158" x2="736" y2="158" stroke="#2b2b2b" stroke-width="2"/>
+  <rect x="64" y="192" width="96" height="96" rx="12" fill="#51a2ff"/>
+  <rect x="176" y="192" width="96" height="96" rx="12" fill="#f5f5f5"/>
+  <rect x="288" y="192" width="96" height="96" rx="12" fill="#a3a3a3"/>
+  <rect x="400" y="192" width="96" height="96" rx="12" fill="#525252"/>
+  <rect x="512" y="192" width="96" height="96" rx="12" fill="#2b2b2b"/>
+  <rect x="624" y="192" width="112" height="96" rx="12" fill="#171717" stroke="#51a2ff"/>
+  <circle cx="88" cy="342" r="18" fill="#51a2ff"/>
+  <circle cx="136" cy="342" r="18" fill="none" stroke="#51a2ff" stroke-width="3"/>
+  <line x1="184" y1="342" x2="528" y2="342" stroke="#51a2ff" stroke-width="3"/>
+  <text x="552" y="350" fill="#f5f5f5" font-family="ui-monospace, monospace" font-size="20">Aa 0123</text>
+  <text x="64" y="392" fill="#737373" font-family="Inter, system-ui, sans-serif" font-size="14">No remote assets are used by this fixture.</text>
+</svg>

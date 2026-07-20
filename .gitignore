@@ -1,0 +1,23 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and local vault state
+.idea/
+.vscode/
+.obsidian/
+.trash/
+*.swp
+*.swo
+*~
+
+# Logs and local tooling
+*.log
+node_modules/
+coverage/
+.cache/
+
+# Local release artifacts
+dist/
+*.zip

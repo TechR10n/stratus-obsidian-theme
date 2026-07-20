@@ -1,0 +1,11 @@
+{
+  "name": "stratus-obsidian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A restrained, content-first Obsidian theme inspired by Kumo.",
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "license": "MIT"
+}
