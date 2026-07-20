@@ -9,6 +9,23 @@ All notable changes to Stratus are documented in this file. The project follows 
 - Broader device and third-party plugin compatibility based on community reports
 - Focused compatibility improvements for popular community plugins
 
+## [1.1.0] - 2026-07-20
+
+### Added
+
+- Wider default readable line width (`1000px`) with per-note `wide` and `max` cssclasses
+- Optional Style Settings panel for line width, text size, density, accent, active line, and focus chrome
+- Note cssclasses: `cards`, `table-100`, and `img-grid`
+- Active editor line highlight (can be disabled in Style Settings) and colored task status markers (`/`, `-`, `>`, `!`, `x`)
+- Folder tree guides, docs-like `kbd` styling, and print/PDF-friendly export styles
+- Orange accent option inspired by [Cloudflare Docs](https://developers.cloudflare.com/) (blue accent retained as a Style Settings choice)
+
+### Changed
+
+- Default interactive accent shifted to Cloudflare orange; sky blue kept for links and informational surfaces
+- Slightly larger default editor text (`15px`) and stronger inline titles
+- Code blocks use flatter, documentation-style borders instead of soft drop shadows
+
 ## [1.0.1] - 2026-07-20
 
 ### Changed

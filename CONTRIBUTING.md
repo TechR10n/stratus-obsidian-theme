@@ -43,6 +43,7 @@ npm test
 - Avoid expensive selectors such as `:has()` unless there is no viable alternative.
 - Respect `prefers-reduced-motion` for nonessential transitions and animation.
 - Keep third-party plugin styling out of core CSS unless support is intentional and tested.
+- Style Settings metadata belongs in the `/* @settings */` block near the top of `theme.css`; keep the panel small and optional.
 
 ## Visual QA checklist
 

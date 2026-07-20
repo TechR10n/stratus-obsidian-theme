@@ -7,6 +7,7 @@ tags:
   - stratus/showcase
 cssclasses:
   - stratus-showcase
+  - wide
 status: in-progress
 published: false
 rating: 4.5
@@ -27,6 +28,8 @@ nested:
 > A synthetic note for checking Stratus in Reading view, Live Preview, and Source mode. Nothing here is private or authoritative.
 
 Use this file at narrow and wide widths, with readable line length on and off. Check hover, selection, keyboard focus, editing punctuation, folded content, and horizontal overflow.
+
+This fixture uses the `wide` cssclass. Also try `max`, `cards`, `table-100`, and `img-grid` on copies of the note.
 
 ## Typography
 

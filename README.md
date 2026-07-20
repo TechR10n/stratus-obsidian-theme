@@ -1,8 +1,8 @@
 # Stratus
 
-Stratus is a dark-first, content-first theme for [Obsidian](https://obsidian.md/), inspired by the quiet precision of Cloudflare's Kumo design system. Its signature appearance pairs a near-black canvas with crisp typography, cool blue accents, deliberate spacing, restrained borders, and readable code—without changing how Obsidian works. A carefully matched light appearance is included for daytime use and system-theme switching.
+Stratus is a dark-first, content-first theme for [Obsidian](https://obsidian.md/), inspired by the quiet precision of [Cloudflare Docs](https://developers.cloudflare.com/) and Cloudflare's Kumo design system. Its signature appearance pairs a near-black canvas with crisp typography, Cloudflare orange accents, sky-blue links, deliberate spacing, restrained borders, and readable code—without changing how Obsidian works. A carefully matched light appearance is included for daytime use and system-theme switching.
 
-The theme is intentionally focused: two polished color schemes, no required plugins, no remote assets, and no sprawling settings panel.
+The theme stays focused: two polished color schemes, no required plugins, no remote assets, and a small optional [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) panel when you want to tune width, density, or accent.
 
 ![Stratus theme preview](screenshot.png)
 
@@ -10,10 +10,13 @@ The theme is intentionally focused: two polished color schemes, no required plug
 
 - Cohesive Reading view, Live Preview, and Source mode
 - Purpose-built dark and light appearances with accessible semantic colors
+- Wider default readable column (`1000px`) plus `wide` / `max` note cssclasses
+- Optional Style Settings for line width, text size, density, orange/blue accent, active line, and focus chrome
+- Note helpers: `cards`, `table-100`, `img-grid`, and colored task status markers
 - Purposeful typography for headings, prose, lists, links, tables, quotes, callouts, properties, tags, tasks, embeds, and code
 - Harmonized tabs, sidebars, navigation, search, menus, dialogs, settings, inputs, tooltips, and status bar
 - Progressive styling for core views including Graph, Canvas, and Bases
-- Keyboard-visible focus states and motion-reduction support
+- Keyboard-visible focus states, print/PDF-friendly export, and motion-reduction support
 - Default Obsidian layout and interaction patterns
 - Offline by design: no requests for fonts, images, analytics, or updates
 
@@ -49,7 +52,7 @@ After Stratus is accepted into the Community Themes directory, it can be install
 
 ## Design scope
 
-Stratus 1.0 is deliberately dark-first and keeps Obsidian's native layout intact. It aims to make the entire application feel coherent while keeping notes—not interface decoration—at the center. The light appearance follows the same typography, spacing, borders, and interaction language rather than behaving like an unrelated fallback.
+Stratus 1.1 is deliberately dark-first and keeps Obsidian's native layout intact. It aims to make the entire application feel like a calm developer docs surface while keeping notes—not interface decoration—at the center. The light appearance follows the same typography, spacing, borders, and interaction language rather than behaving like an unrelated fallback.
 
 Included:
 
@@ -58,15 +61,29 @@ Included:
 - Dark and light color schemes
 - Desktop and mobile-responsive styling
 - Sensible system-font and locally installed Inter fallbacks
+- Optional Style Settings controls and note cssclasses (`wide`, `max`, `cards`, `table-100`, `img-grid`)
 - Graceful behavior when optional core features are unavailable
 
 Not included:
 
 - Custom navigation models or rearranged controls
-- Required community plugins
+- Required community plugins (Style Settings is optional)
 - Bundled or remotely loaded fonts
-- Style Settings options in the initial release
 - Promises of pixel-perfect support for every third-party plugin
+
+### Note cssclasses
+
+Add any of these under a note's `cssclasses` property:
+
+| Class | Effect |
+| --- | --- |
+| `wide` | Wider readable column (`1200px`) |
+| `max` | Full pane width |
+| `cards` | Card treatment for embeds and callouts |
+| `table-100` | Stretch Markdown tables to full width |
+| `img-grid` | Two-column image gallery |
+
+Readable line length must remain enabled in **Settings → Editor** for `wide` / `max` / the global width slider to apply.
 
 ## Fonts and privacy
 

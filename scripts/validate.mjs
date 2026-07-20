@@ -272,7 +272,7 @@ if (themeCss) {
     checkContrast("Primary text", "--text-normal", "--background-primary", 7, variables);
     checkContrast("Muted text", "--text-muted", "--background-primary", 4.5, variables);
     checkContrast("Default link text", "--stratus-sky", "--background-primary", 4.5, variables);
-    checkContrast("CTA text", "--text-on-accent", "--stratus-sky", 4.5, variables);
+    checkContrast("CTA text", "--text-on-accent", "--stratus-orange", 4.5, variables);
     checkContrast("Unresolved link text", "--link-unresolved-color", "--background-primary", 4.5, variables);
     checkContrast("Unchecked control border", "--checkbox-border-color", "--background-primary", 3, variables);
     checkContrast("Error state text", "--text-on-accent", "--background-modifier-error", 4.5, variables);
@@ -285,7 +285,7 @@ if (themeCss) {
     checkContrast("Light primary text", "--text-normal", "--background-primary", 7, variables);
     checkContrast("Light muted text", "--text-muted", "--background-primary", 4.5, variables);
     checkContrast("Light default link text", "--stratus-sky", "--background-primary", 4.5, variables);
-    checkContrast("Light CTA text", "--text-on-accent", "--stratus-sky", 4.5, variables);
+    checkContrast("Light CTA text", "--text-on-accent", "--stratus-orange", 4.5, variables);
     checkContrast("Light unresolved link text", "--link-unresolved-color", "--background-primary", 4.5, variables);
     checkContrast("Light unchecked control border", "--checkbox-border-color", "--background-primary", 3, variables);
     checkContrast("Light error state text", "--text-on-accent", "--background-modifier-error", 4.5, variables);
