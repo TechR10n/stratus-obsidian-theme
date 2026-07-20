@@ -86,7 +86,7 @@ Test with the showcase fixture and a representative real-world note. Check every
 
 Keep pull requests focused. Explain the visual or maintenance problem, the chosen approach, the surfaces tested, and any remaining tradeoffs. Include before-and-after screenshots for visible changes when possible.
 
-By contributing, you agree that your contribution is licensed under the repository's MIT License and that you have the right to submit it. Do not copy CSS or assets from another project unless its license is compatible and the required attribution is included.
+By contributing, you agree that your contribution is licensed under the repository's GNU General Public License version 3 and that you have the right to submit it. Do not copy CSS or assets from another project unless its license is compatible and the required attribution is included.
 
 ## Release checklist for maintainers
 
@@ -97,7 +97,7 @@ Obsidian's Community Themes flow reads the manifest from the repository's defaul
 3. Update `CHANGELOG.md` and the version metadata in `theme.css`.
 4. Run `npm test` and confirm the validation workflow passes.
 5. Commit the release changes to the default branch.
-6. Create and push a tag that exactly matches the manifest, for example `1.0.0`—do not prefix it with `v`.
+6. Create and push a tag that exactly matches the manifest, for example `1.0.1`—do not prefix it with `v`.
 7. Let the release workflow create the GitHub release and attach `manifest.json` and `theme.css`.
 8. Verify both release assets can be downloaded and match the tagged source.
 

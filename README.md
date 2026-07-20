@@ -87,10 +87,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete contributor and release 
 
 ## Attribution
 
-Stratus is an independent, unofficial project inspired by the typography, palette, spacing, and restrained interface design of [Cloudflare's Kumo project](https://github.com/cloudflare/kumo). Kumo is available under the [MIT License](https://github.com/cloudflare/kumo/blob/main/LICENSE); its copyright notice is retained in this project's [LICENSE](LICENSE).
+Stratus is an independent, unofficial project inspired by the typography, palette, spacing, and restrained interface design of [Cloudflare's Kumo project](https://github.com/cloudflare/kumo). Kumo is available under the [MIT License](https://github.com/cloudflare/kumo/blob/main/LICENSE); its copyright notice is retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Stratus is not affiliated with, sponsored by, or endorsed by Cloudflare, Inc. “Cloudflare” and related names and marks belong to their respective owner. Obsidian is a trademark of Dynalist Inc.; this community project is not an official Obsidian product.
 
 ## License
 
-Stratus is released under the [MIT License](LICENSE).
+Stratus is released under the [GNU General Public License version 3](LICENSE). Modified versions distributed to others must remain open under the same license terms.
