@@ -4,8 +4,37 @@
  *
  * @theme Stratus
  * @author Ryan Hammang
- * @version 1.0.0
- * @license MIT
+ * Copyright (C) 2026 Ryan Hammang
+ * @version 1.0.1
+ * @license GPL-3.0-only
+ */
+
+/*
+ * Kumo-derived portions retain the following notice:
+ *
+ * MIT License
+ * Copyright (c) 2026 Cloudflare, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the "Software"),
+ * to deal in the Software without restriction, including without limitation
+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ * and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice (including the next
+ * paragraph) shall be included in all copies or substantial portions of the
+ * Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ * DEALINGS IN THE SOFTWARE.
+ *
+ * See THIRD_PARTY_NOTICES.md in the source repository for context.
  */
 
 /* --------------------------------------------------------------------------
@@ -58,6 +87,12 @@ body {
   --heading-spacing: calc(var(--p-spacing) * 2.15);
   --list-spacing: 0.2em;
   --list-indent: 1.6em;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --checklist-done-decoration: line-through;
   --code-border-color: var(--background-modifier-border);
   --code-border-width: 1px;
   --code-radius: var(--radius-s);
@@ -605,19 +640,6 @@ body:not(.is-mobile) ::-webkit-scrollbar-thumb {
   margin-block: 2.5rem;
 }
 
-/* Links remain recognizable without becoming the loudest element on a page. */
-.markdown-rendered :where(a, .internal-link),
-.markdown-source-view.mod-cm6 :where(.cm-hmd-internal-link, .cm-link) {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
-}
-
-.markdown-rendered :where(a, .internal-link):hover,
-.markdown-source-view.mod-cm6 :where(.cm-hmd-internal-link, .cm-link):hover {
-  text-decoration-color: currentColor;
-}
-
 /* Lists and tasks */
 .markdown-rendered :where(ul, ol) :where(ul, ol) {
   margin-block: var(--list-spacing);
@@ -639,16 +661,6 @@ input[type="checkbox"],
   margin-inline-end: 0.45em;
   border-width: 1.5px;
   border-radius: 4px;
-}
-
-.task-list-item.is-checked,
-.HyperMD-task-line[data-task="x"] {
-  color: var(--checklist-done-color);
-  text-decoration-color: color-mix(
-    in srgb,
-    var(--checklist-done-color) 55%,
-    transparent
-  );
 }
 
 /* Quotes */

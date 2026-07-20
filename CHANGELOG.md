@@ -9,6 +9,15 @@ All notable changes to Stratus are documented in this file. The project follows 
 - Broader device and third-party plugin compatibility based on community reports
 - Focused compatibility improvements for popular community plugins
 
+## [1.0.1] - 2026-07-20
+
+### Changed
+
+- Adopted the GPL-3.0-only software license to keep distributed modifications open
+- Moved Kumo's upstream MIT notice into a dedicated third-party notices file
+- Replaced directly styled text-decoration features with Obsidian's supported link and checklist variables
+- Refreshed the store screenshot to present the dark and light appearances together
+
 ## [1.0.0] - 2026-07-20
 
 ### Added

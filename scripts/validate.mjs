@@ -199,6 +199,7 @@ const manifestSource = read("manifest.json");
 const themeCss = read("theme.css");
 const readme = read("README.md");
 const license = read("LICENSE");
+const thirdPartyNotices = read("THIRD_PARTY_NOTICES.md");
 const packageSource = read("package.json");
 const showcase = read(path.join("tests", "Theme showcase.md"));
 const manifest = parseJson("manifest.json", manifestSource);
@@ -234,6 +235,7 @@ if (themeCss) {
     [/!important\b/i, "!important declarations"],
     [/:has\s*\(/i, ":has() selectors"],
     [/letter-spacing\s*:/i, "custom letter spacing"],
+    [/^\s*text-decoration-(?:color|thickness)\s*:/im, "partially supported text-decoration declarations"],
   ];
   for (const [pattern, label] of forbidden) {
     if (pattern.test(themeCss)) fail(`theme.css contains forbidden ${label}`);
@@ -298,7 +300,15 @@ if (readme) {
     }
   }
 }
-if (license && !/MIT License/i.test(license)) fail("LICENSE should identify the MIT License");
+if (license && !/GNU GENERAL PUBLIC LICENSE[\s\S]*Version 3, 29 June 2007/i.test(license)) {
+  fail("LICENSE should contain the canonical GNU GPL version 3 text");
+}
+if (packageJson?.license !== "GPL-3.0-only") {
+  fail("package.json should identify GPL-3.0-only");
+}
+if (thirdPartyNotices && !/MIT License[\s\S]*Copyright \(c\) 2026 Cloudflare, Inc\./i.test(thirdPartyNotices)) {
+  fail("THIRD_PARTY_NOTICES.md should retain Kumo's MIT notice");
+}
 if (showcase) {
   for (const sample of ["[!note]", "|", "```", "- [ ]", "---"]) {
     if (!showcase.includes(sample)) fail(`Theme showcase is missing sample: ${sample}`);

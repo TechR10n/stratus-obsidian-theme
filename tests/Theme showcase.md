@@ -181,7 +181,7 @@ export function contrastLabel(score: number, mode: ThemeMode = "dark"): string {
 ```json
 {
   "name": "Stratus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "values": [1, 2, null]
 }
