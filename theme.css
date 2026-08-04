@@ -455,7 +455,7 @@ body {
   --graph-node-focused: var(--stratus-sky-strong);
   --graph-node-tag: var(--stratus-green);
   --graph-node-attachment: var(--stratus-violet);
-  --canvas-color: 246, 130, 31;
+  --canvas-color: rgb(246, 130, 31);
   --canvas-dot-pattern: #242424;
 }
 
@@ -651,7 +651,7 @@ body {
   --graph-node-focused: var(--stratus-sky);
   --graph-node-tag: var(--stratus-green);
   --graph-node-attachment: var(--stratus-violet);
-  --canvas-color: 194, 65, 12;
+  --canvas-color: rgb(194, 65, 12);
   --canvas-dot-pattern: #d8dee7;
 }
 
@@ -1457,8 +1457,8 @@ button.mod-cta:hover {
 }
 
 .canvas-node.is-selected .canvas-node-container {
-  border-color: rgb(var(--canvas-color));
-  box-shadow: 0 0 0 2px rgba(var(--canvas-color), 0.18);
+  border-color: var(--canvas-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--canvas-color) 18%, transparent);
 }
 
 .canvas-control-group,
@@ -1796,7 +1796,7 @@ body.stratus-accent-blue.theme-dark {
   --interactive-accent: var(--color-accent);
   --interactive-accent-hover: var(--color-accent-1);
   --interactive-accent-hsl: var(--color-accent-hsl);
-  --canvas-color: 81, 162, 255;
+  --canvas-color: rgb(81, 162, 255);
   --table-row-background-hover: rgba(81, 162, 255, 0.055);
 }
 
@@ -1825,7 +1825,7 @@ body.stratus-accent-blue.theme-light {
   --interactive-accent: var(--color-accent);
   --interactive-accent-hover: var(--color-accent-1);
   --interactive-accent-hsl: var(--color-accent-hsl);
-  --canvas-color: 23, 105, 194;
+  --canvas-color: rgb(23, 105, 194);
   --table-row-background-hover: rgba(23, 105, 194, 0.045);
 }
 
